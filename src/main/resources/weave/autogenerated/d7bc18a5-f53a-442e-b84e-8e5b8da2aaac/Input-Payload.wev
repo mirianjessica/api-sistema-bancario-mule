@@ -1,0 +1,12 @@
+%dw 2.0
+
+type auto_d7bc18a5_f53a_442e_b84e_8e5b8da2aaac_Input_Payload = {
+  moeda: String, 
+  balance: Number, 
+  user_id: String, 
+  tipo_conta: String, 
+  no_conta: String, 
+  id: String, 
+  _?: Any
+}
+

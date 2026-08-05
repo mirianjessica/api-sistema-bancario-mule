@@ -1,0 +1,26 @@
+{
+  "headers": {
+    "user-agent": "PostmanRuntime/7.54.0",
+    "accept": "*/*",
+    "postman-token": "e9e781dc-9c53-4098-b228-e81524f1d5d1",
+    "host": "localhost:8081",
+    "accept-encoding": "gzip, deflate, br",
+    "connection": "keep-alive"
+  },
+  "clientCertificate": null,
+  "method": "GET",
+  "scheme": "http",
+  "queryParams": {},
+  "requestUri": "/api/users",
+  "queryString": "",
+  "version": "HTTP/1.1",
+  "maskedRequestPath": "/users",
+  "listenerPath": "/api/*",
+  "localAddress": "/127.0.0.1:8081",
+  "relativePath": "/api/users",
+  "uriParams": {},
+  "rawRequestUri": "/api/users",
+  "rawRequestPath": "/api/users",
+  "remoteAddress": "/127.0.0.1:49364",
+  "requestPath": "/api/users"
+}

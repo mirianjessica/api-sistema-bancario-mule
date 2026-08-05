@@ -1,0 +1,7 @@
+%dw 2.0
+
+type auto_a2dca88c_bd00_4b75_847a_9e1e1c91452f_Output_Payload = {
+  mensagem: String, 
+  _?: Any
+}
+

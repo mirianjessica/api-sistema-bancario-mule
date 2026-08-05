@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd">
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="84ba5431-4d41-4f88-a6cf-6c5cb5c4b456" >
+		<http:request-connection protocol="HTTPS" host="api-banco-auxiliar.onrender.com" />
+	</http:request-config>
+	<db:config name="Database_Config" doc:name="Database Config" doc:id="df80bf6d-4ae4-47ca-acfd-9c34d647f22e" >
+		<db:generic-connection url="jdbc:postgresql://dpg-d9o4v161egvs7396h350-a.oregon-postgres.render.com/meubanco_nq39" driverClassName="org.postgresql.Driver" user="meubanco_nq39_user" password="YLjxzd5lvn62eRx1e06p17PDlSxpSl4L" />
+	</db:config>
+	<flow name="getClientesPorID" doc:id="b9b8d054-e7f4-4513-95d9-352956098444" >
+		<db:select doc:name="Select" doc:id="25f1e6b1-aef2-46da-8684-0fba4ff4914e" config-ref="Database_Config">
+			<db:sql ><![CDATA[SELECT cliente_id, nome, documento, email, telefone, data_criacao 
+FROM clientes 
+WHERE cliente_id = :cliente_id;]]></db:sql>
+			<db:input-parameters ><![CDATA[#[{cliente_id:attributes.uriParams.id}]]]></db:input-parameters>
+		</db:select>
+		<set-variable value="#[if (isEmpty(payload)) 404 else 200]" doc:name="Set Variable" doc:id="4f12cc8d-ef80-40ac-a025-c25c1d42702c" variableName="httpStatus" />
+		<ee:transform doc:name="Transform Message" doc:id="3717a2e0-c82b-4a5f-8fc8-e6348c869286" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+if (isEmpty(payload)){
+
+      "mensagem": "Utilizador não encontrado"
+    
+  }
+else
+  {
+    id: payload[0].cliente_id,    
+    nome: payload[0].nome,
+    documento: payload[0].documento,
+    email: payload[0].email,
+    telefone: payload[0].telefone,
+    data_criacao: payload[0].data_criacao
+  }]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="getClientes1" doc:id="dc0b5663-f5de-4933-b287-e0333edb9da3">
+		<db:select doc:name="Select" doc:id="bb2a2b2d-ea6c-4bac-917c-e6f1cb9d10ab" config-ref="Database_Config">
+			<db:sql ><![CDATA[select * from clientes]]></db:sql>
+		</db:select>
+		<ee:transform doc:name="Transform Message" doc:id="7466437e-941d-407f-90f2-7f09af33b8e0" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+if (isEmpty(payload))
+  {
+    "mensagem": "Nenhuma conta encontrada"
+  }
+else
+  payload map (cliente, index) -> {
+    cliente_id: cliente.cliente_id,    
+    nome: cliente.nome,
+    documento: cliente.documento,
+    email: cliente.email,
+    telefone: cliente.telefone,
+    data_criacao: cliente.data_criacao
+  }]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="getContasPorID" doc:id="3045c5d3-91ea-41f5-aad9-fbacf8cfa4db" >
+		<db:select doc:name="Select" doc:id="f899e68c-ba9a-40a7-a987-8e43fcdb1b99" config-ref="Database_Config">
+			<db:sql ><![CDATA[SELECT account_id, numero_conta, tipo_conta, saldo, limite_saque,cliente_id, data_abertura 
+FROM contas 
+WHERE account_id = :account_id]]></db:sql>
+			<db:input-parameters ><![CDATA[#[{
+  account_id: attributes.uriParams.id
+}]]]></db:input-parameters>
+		</db:select>
+		<set-variable value="#[if (isEmpty(payload)) 404 else 200]" doc:name="Set Variable" doc:id="32b36296-14f0-4014-94a2-337b32d8905d" variableName="httpStatus"/>
+		<ee:transform doc:name="Transform Message" doc:id="8dc4c3f4-2a11-4a54-8c25-647062a7d538" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+if (isEmpty(payload))
+  {
+    "mensagem": "Conta bancária não encontrada"
+  }
+else
+  {
+    id: payload[0].account_id,
+    numero_conta: payload[0].numero_conta,
+    tipo_conta: payload[0].tipo_conta,
+     saldo: payload[0].saldo,
+    limite_saque: payload[0].limite_saque,
+    cliente_id: payload[0].cliente_id,
+  data_abertura: payload[0].data_abertura
+    
+    
+  }]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="getContas1" doc:id="eb626a9d-29ad-4e08-9205-dcff148ae06f" >
+		<db:select doc:name="Select" doc:id="ead98843-1916-4762-bd14-0566662ab069" config-ref="Database_Config">
+			<db:sql ><![CDATA[select * from contas]]></db:sql>
+		</db:select>
+		<ee:transform doc:name="Transform Message" doc:id="3aae070c-ee45-4658-9715-52b5a2476a67" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+if (isEmpty(payload))
+  {
+    "mensagem": "Nenhuma conta encontrada"
+  }
+else
+  payload map (conta, index) -> {
+    id: conta.account_id,
+    cliente_id: conta.cliente_id,     
+    numero_conta: conta.numero_conta, 
+    tipo: conta.tipo_conta,          
+    saldo: conta.saldo,              
+    limite_saque: conta.limite_saque, 
+    data_abertura: conta.data_abertura 
+  }]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="postCreateContas" doc:id="d7bc18a5-f53a-442e-b84e-8e5b8da2aaac" >
+		<set-variable value="#[payload]" doc:name="Set Variable" doc:id="d0fee15d-eed6-425e-b5b4-8118fa554b4f" variableName="dadosConta"/>
+		<choice doc:name="Choice" doc:id="40a8d46a-6974-4962-99d8-9e4eb72e5843" >
+			
+			<when expression='#[(vars.dadosConta.tipo_conta == "CORRENTE") and ((vars.dadosConta.saldo default 0) &gt;= 20000)]'>
+    <logger level="INFO" doc:name="Logger Conta Corrente Valida" doc:id="log-corrente-ok" message="Conta CORRENTE validada com sucesso. Avançando para o banco."/>
+</when>
+			<when expression='#[(vars.dadosConta.tipo_conta == "SIMPLIFICADA") and ((vars.dadosConta.saldo default 0) &gt;= 5000)]'>
+				<ee:transform doc:name="Transform Message" doc:id="6bd32cc2-933d-49a6-8f20-6b4194ea9bf8" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	// Mapeia o id da conta
+	id_conta: payload.id,
+	
+	// Mapeia o id do cliente (atualizado de user_id para cliente_id)
+	id_usuario: payload.cliente_id,
+	
+	// Mapeia o número da conta (atualizado de no_conta para numero_conta)
+	numero_conta: payload.numero_conta,
+	
+	// Mapeia o tipo de conta (CORRENTE, POUPANÇA, etc.)
+	tipo_conta: payload.tipo_conta default "CORRENTE",
+	
+	// Garante que o saldo tem um valor padrão de 0.00 caso venha nulo (atualizado de balance para saldo)
+	saldo: payload.saldo default 0.00,
+	
+	// Novo campo: Mapeia o limite diário de saque definido no banco
+	limite_saque: payload.limite_saque default 500.00,
+	
+	// Novo campo: Mostra a data em que a conta foi aberta
+	data_abertura: payload.data_abertura
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</when>
+			<when expression='#[(vars.dadosConta.tipo_conta == "SALARIO") and ((vars.dadosConta.saldo default 0) &gt;= 0)]'>
+				<ee:transform doc:name="Transform Message" doc:id="8f1e751f-5355-4c5b-842b-cacb785a030a" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	// Mapeia o id da conta
+	id_conta: payload.id,
+	
+	// Mapeia o id do cliente (atualizado de user_id para cliente_id)
+	id_usuario: payload.cliente_id,
+	
+	// Mapeia o número da conta (atualizado de no_conta para numero_conta)
+	numero_conta: payload.numero_conta,
+	
+	// Mapeia o tipo de conta (CORRENTE, POUPANÇA, etc.)
+	tipo_conta: payload.tipo_conta default "CORRENTE",
+	
+	// Garante que o saldo tem um valor padrão de 0.00 caso venha nulo (atualizado de balance para saldo)
+	saldo: payload.saldo default 0.00,
+	
+	// Novo campo: Mapeia o limite diário de saque definido no banco
+	limite_saque: payload.limite_saque default 500.00,
+	
+	// Novo campo: Mostra a data em que a conta foi aberta
+	data_abertura: payload.data_abertura
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</when>
+			<otherwise >
+				<raise-error doc:name="Raise error" doc:id="cb49fa5c-83e8-48bf-92a6-56db819c5509" type="CONTA:SALDO_INSUFICIENTE" description='#["Saldo insuficiente para abrir conta do tipo " ++ (vars.dadosConta.tipo_conta default "")]'/>
+			</otherwise>
+		</choice>
+		<db:insert doc:name="Insert" doc:id="4a8e1020-ccbd-4c6b-866f-f43999e0e4a7" config-ref="Database_Config" autoGenerateKeys="true">
+			<db:sql ><![CDATA[
+INSERT INTO contas (numero_conta, tipo_conta, saldo, limite_saque, cliente_id) 
+VALUES (:numero_conta, :tipo_conta, :saldo,:limite_saque, :cliente_id);
+]]></db:sql>
+			<db:input-parameters ><![CDATA[#[%dw 2.0
+output application/json
+---
+{
+  id: vars.dadosConta.account_id,
+  cliente_id: vars.dadosConta.cliente_id,       // Atualizado de user_id para cliente_id
+  numero_conta: vars.dadosConta.numero_conta,   // Atualizado de no_conta para numero_conta
+  tipo_conta: vars.dadosConta.tipo_conta,
+  saldo: vars.dadosConta.saldo,                 // Atualizado de balance para saldo
+  limite_saque: vars.dadosConta.limite_saque,   // Adicionado de acordo com a nova tabela
+  data_abertura: vars.dadosConta.data_abertura  // Adicionado de acordo com a nova tabela
+}]]]></db:input-parameters>
+		</db:insert>
+		<ee:transform doc:name="Transform Message" doc:id="e3b7af3f-966d-46cc-a6bd-883747c058c0" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+  id: payload.generatedKeys.account_id default vars.dadosConta.account_id,
+  cliente_id: vars.dadosConta.cliente_id,       // Atualizado de user_id para cliente_id
+  numero_conta: vars.dadosConta.numero_conta,   // Atualizado de no_conta para numero_conta
+  tipo_conta: vars.dadosConta.tipo_conta,
+  saldo: vars.dadosConta.saldo,                 // Atualizado de balance para saldo
+  limite_saque: vars.dadosConta.limite_saque,   // Adicionado de acordo com a nova tabela
+  data_criacao: now() as String {format: "yyyy-MM-dd HH:mm:ss"}  // Adicionado de acordo com a nova tabela
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<error-handler >
+			<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="dac2fb71-90f1-43d1-8b3e-219eed772765" type="DB:QUERY_EXECUTION">
+				<ee:transform doc:name="Transform Message" doc:id="3fbc21e4-29bb-401c-befb-340eb16dcab5" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+if (error.detailedDescription contains "already exists")
+  {
+    "status": "Erro de Cadastro",
+    "codigo": 409,
+    "mensagem": "Não foi possível criar a conta. O ID '" ++ (vars.dadosConta.id default "") ++ "' já está cadastrado no sistema."
+  }
+else
+  {
+    "status": "Erro de Banco de Dados",
+    "codigo": 500,
+    "mensagem": "Ocorreu um erro ao processar a query no banco de dados.",
+    "detalhes": error.description
+  }]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+				<set-variable value='#[if (error.detailedDescription contains "already exists") 409 else 500]' doc:name="Set Variable" doc:id="68728482-b11d-42b8-a572-77716da7d395" variableName="httpStatus"/>
+			</on-error-propagate>
+			<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="c761dcc8-347e-43f8-a14b-0825242f19a5" type="CONTA:SALDO_INSUFICIENTE">
+				<set-variable value="400" doc:name="Set Variable" doc:id="bad066c9-ea30-45fd-b64d-497011d0d343" variableName="httpStatus"/>
+				<ee:transform doc:name="Transform Message" doc:id="59887d67-2009-4438-bdb3-1f9780eb17d9" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+  "status": "Erro de Validação",
+  "codigo": 400,
+  "mensagem": error.description default "Saldo insuficiente para abertura da conta."
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</on-error-propagate>
+		</error-handler>
+	</flow>
+	<flow name="postCreateClientes" doc:id="331bf019-6de4-4fc1-9959-d352dbc7889f" >
+		<set-variable value="#[payload]" doc:name="Set Variable" doc:id="0de568d0-8194-4d8f-bb5b-553ffa24e041" variableName="dadosOriginais"/>
+		<db:insert doc:name="Insert" doc:id="1daf8d29-2675-4d21-ba7b-e26f7d2d11fa" config-ref="Database_Config" autoGenerateKeys="true">
+			<db:sql ><![CDATA[INSERT INTO clientes (nome, documento, email, telefone) 
+VALUES (:nome, :documento, :email, :telefone);
+]]></db:sql>
+			<db:input-parameters ><![CDATA[#[%dw 2.0
+output application/json
+---
+{
+	nome: payload.nome,
+  documento: payload.documento,
+  email: payload.email,
+  telefone: payload.telefone,
+}]]]></db:input-parameters>
+		</db:insert>
+		<ee:transform doc:name="Transform Message" doc:id="e2b645b7-554e-44f9-842b-72077d2ac0c2" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+ id: payload.generatedKeys.cliente_id,
+  nome: vars.dadosOriginais.nome,
+  documento: vars.dadosOriginais.documento,
+  email: vars.dadosOriginais.email,
+  telefone: vars.dadosOriginais.telefone,
+  data_criacao: now() as String {format: "yyyy-MM-dd HH:mm:ss"}
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<error-handler >
+			<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="83118238-bf0c-4535-9eb2-784d78f1143d" type="DB:QUERY_EXECUTION" when='error.detailedDescription contains "clientes_documento_key"'>
+				<ee:transform doc:name="Transform Message" doc:id="861d9321-fe76-408b-8e13-28d3c7a52a64" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+    "status": "Erro",
+    "mensagem": "O documento informado já está cadastrado no sistema bancário.",
+    "codigo": "DOCUMENTO_DUPLICADO"
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</on-error-propagate>
+		</error-handler>
+	</flow>
+	<flow name="DeleteContasPorID" doc:id="a2dca88c-bd00-4b75-847a-9e1e1c91452f" >
+		<db:delete doc:name="Delete" doc:id="da1686aa-2f8d-4271-8659-f70e0dc69f76" config-ref="Database_Config">
+			<db:sql ><![CDATA[DELETE FROM contas 
+WHERE account_id = :idReg]]></db:sql>
+			<db:input-parameters ><![CDATA[#[{
+  idReg: attributes.uriParams.account_id
+}]]]></db:input-parameters>
+		</db:delete>
+		<set-variable value="#[if (payload == 0) 404 else 200]" doc:name="Set Variable" doc:id="9b16e934-6d0f-4f7f-be25-2a8bdc97fc84" variableName="httpStatus"/>
+		<ee:transform doc:name="Transform Message" doc:id="3315bc84-df91-4e31-80c4-cee7d57fc160" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+if (payload > 0)
+  {
+    "status": "Sucesso",
+    "mensagem": "O registo com o ID " ++ (attributes.uriParams.account_id default "") ++ " foi eliminado com sucesso."
+  }
+else
+  {
+    "status": "Aviso",
+    "mensagem": "Nenhum registo foi encontrado com o ID " ++ (attributes.uriParams.account_id default "") ++ "."
+  }]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="DeleteClientesPorID" doc:id="302b39a0-cebe-4114-8545-d4b2dc9854f1" >
+		<db:delete doc:name="Delete" doc:id="a4e46290-7e76-43f3-bffc-5be77d5eef12" config-ref="Database_Config">
+			<db:sql ><![CDATA[DELETE FROM clientes
+WHERE cliente_id = :idReg]]></db:sql>
+			<db:input-parameters ><![CDATA[#[{  idReg: attributes.uriParams.cliente_id
+}]]]></db:input-parameters>
+		</db:delete>
+		<set-variable value="#[if (payload == 0) 404 else 200]" doc:name="Set Variable" doc:id="37e3c27b-06c8-418a-b822-a67d9f648e44" variableName="httpStatus"/>
+		<ee:transform doc:name="Transform Message" doc:id="bec5340b-beb1-4d8a-a09a-045f665f2199" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+if (payload > 0)
+  {
+    "status": "Sucesso",
+    "mensagem": "O registo do cliente com o ID " ++ (attributes.uriParams.cliente_id default "") ++ " foi eliminado com sucesso."
+  }
+else
+  {
+    "status": "Aviso",
+    "mensagem": "Nenhum registo foi encontrado com o ID " ++ (attributes.uriParams.cliente_id default "") ++ "."
+  }]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="AtualizarDadosDoCliente" doc:id="91761ed8-9547-45f6-805b-69e7c23fb720" >
+		<db:update doc:name="Update" doc:id="c922ecf0-73ca-4f22-ba08-f8e418bda26d" config-ref="Database_Config" autoGenerateKeys="true">
+			<db:sql ><![CDATA[UPDATE clientes
+SET  email = :email, telefone= :telefone 
+WHERE cliente_id = :cliente_id]]></db:sql>
+			<db:input-parameters ><![CDATA[#[{ 
+	 cliente_id: attributes.uriParams.cliente_id,
+            email: payload.email,
+            telefone: payload.telefone
+}]]]></db:input-parameters>
+		</db:update>
+		<set-variable value="#[if ((payload.affectedRows default 0) == 0) 404 else 200]" doc:name="Set Variable" doc:id="0974e035-4def-4bb7-b80d-4b03cf923c28" variableName="httpStatus" />
+		<ee:transform doc:name="Transform Message" doc:id="70656891-18a3-42a6-ab80-61691079165b" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+if ((payload.affectedRows default 0) > 0)
+  {
+    "status": "Sucesso",
+    "mensagem": "O registo do cliente com o ID " ++ (attributes.uriParams.cliente_id default "") ++ " foi atualizado com sucesso."
+  }
+else
+  {
+    "status": "Aviso",
+    "mensagem": "Nenhum registo foi encontrado com o ID " ++ (attributes.uriParams.cliente_id default "") ++ "."
+  }]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="mainFlow" doc:id="68327cfd-b85f-4f78-9b4c-e6326124719c" >
+		<scatter-gather doc:name="Scatter-Gather" doc:id="12019fd1-994c-4829-b196-9d6b4e1a3bb6" >
+			<route >
+				<flow-ref doc:name="Flow Reference Clientes" doc:id="f3f119e4-3748-42fa-8355-3e0f9563135a" name="getClientes1"/>
+			</route>
+			<route >
+				<flow-ref doc:name="Flow Reference Contas" doc:id="73f6fee4-a5bf-40d0-9c4d-70c00266c4df" name="getContas1"/>
+			</route>
+		</scatter-gather>
+		<ee:transform doc:name="Transform Message" doc:id="e9a0cad7-1612-4d0b-bc91-52c531ea4e70" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+
+	
+flatten	([payload."0".payload, payload."1".payload])
+]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>

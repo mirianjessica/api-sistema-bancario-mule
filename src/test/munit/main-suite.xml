@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="main-suite.xml" />
+	<munit:test name="getClientes1-test" doc:id="187ea602-b394-4a83-b0b9-8e4dd3cab329" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock Request" doc:id="3755b3b7-1a93-4a5f-8902-25dbc69cd52e" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="127833e8-8f8b-410e-9198-8a427dab53de" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/json --- readUrl('classpath://getClientes1test\mock_payload.dwl')]" mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:attributes value="#[readUrl('classpath://getClientes1test\mock_attributes.dwl')]" />
+					<munit-tools:variables >
+						<munit-tools:variable key="outboundHeaders" value="#[readUrl('classpath://getClientes1test\mock_variable_.dwl')]" />
+					</munit-tools:variables>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit:set-event doc:name="Set Input" doc:id="0ef246df-b3b8-423b-84aa-49d028e57b2c" >
+				<munit:payload value="#[readUrl('classpath://getClientes1test\set-event_payload.dwl')]" encoding="UTF-8" />
+				<munit:attributes value="#[readUrl('classpath://getClientes1test\set-event_attributes.dwl')]" />
+				<munit:variables >
+					<munit:variable key="outboundHeaders" value="#[readUrl('classpath://getClientes1test\set-event_variable_.dwl')]" />
+				</munit:variables>
+			</munit:set-event>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to getClientes1" doc:id="29556859-4bd8-4b37-ab6e-ec79278d9389" name="getClientes1"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert payload" doc:id="99dfd0c7-5265-414f-9d0d-4cdffb312e8c" message="The payload does not match">
+				<munit-tools:that ><![CDATA[#[%dw 2.0
+import getClientes1test::assert_expression_payload
+---
+assert_expression_payload::main({payload: payload, attributes: attributes, vars: vars})]]]></munit-tools:that>
+			</munit-tools:assert>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="getClientesPorID-test" doc:id="eae6dfc2-2380-4b07-aa81-a21987e68bf7" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock Select" doc:id="c16c68a2-48f6-4e9b-a12e-de7c22ed74ff" processor="db:select">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="25f1e6b1-aef2-46da-8684-0fba4ff4914e" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/java --- readUrl('classpath://getClientesPorIDtest\mock_payload.dwl')]" mediaType="application/java" encoding="UTF-8" />
+					<munit-tools:variables >
+						<munit-tools:variable key="outboundHeaders" value="#[readUrl('classpath://getClientesPorIDtest\mock_variable_.dwl')]" />
+					</munit-tools:variables>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock Set Variable" doc:id="748c7ce8-fd29-4695-b8aa-cb89c37e9118" processor="set-variable">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="4f12cc8d-ef80-40ac-a025-c25c1d42702c" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:variables >
+						<munit-tools:variable key="outboundHeaders" value="#[readUrl('classpath://getClientesPorIDtest\mock_variable_1.dwl')]" />
+						<munit-tools:variable key="httpStatus" value="#[output application/java --- readUrl('classpath://getClientesPorIDtest\mock_variable_2.dwl')]" mediaType="application/java" encoding="UTF-8" />
+					</munit-tools:variables>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit:set-event doc:name="Set Input" doc:id="29420e73-5e9c-4f83-a2c1-1756a151b281" >
+				<munit:payload value="#[readUrl('classpath://getClientesPorIDtest\set-event_payload.dwl')]" encoding="UTF-8" />
+				<munit:attributes value="#[readUrl('classpath://getClientesPorIDtest\set-event_attributes.dwl')]" />
+				<munit:variables >
+					<munit:variable key="outboundHeaders" value="#[readUrl('classpath://getClientesPorIDtest\set-event_variable_.dwl')]" />
+				</munit:variables>
+			</munit:set-event>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to getClientesPorID" doc:id="b053a544-3f6b-47e1-bf9a-746e88c59901" name="getClientesPorID"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert payload" doc:id="f7977166-048b-4c0c-be42-732662f73480" message="The payload does not match">
+				<munit-tools:that ><![CDATA[#[%dw 2.0
+import getClientesPorIDtest::assert_expression_payload
+---
+assert_expression_payload::main({payload: payload, attributes: attributes, vars: vars})]]]></munit-tools:that>
+			</munit-tools:assert>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="getClientesPorID-test1" doc:id="1a6e3328-5835-4483-b0f7-1b529193e26e" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock Select" doc:id="d33bcce2-c4d6-4ca5-9619-20404c0f4e4d" processor="db:select">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="25f1e6b1-aef2-46da-8684-0fba4ff4914e" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/java --- readUrl('classpath://getClientesPorIDtest1\mock_payload.dwl')]" mediaType="application/java" encoding="UTF-8" />
+					<munit-tools:variables >
+						<munit-tools:variable key="outboundHeaders" value="#[readUrl('classpath://getClientesPorIDtest1\mock_variable_.dwl')]" />
+					</munit-tools:variables>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit:set-event doc:name="Set Input" doc:id="beabc3f1-19a6-453a-a905-2f94f67ac562" >
+				<munit:payload value="#[readUrl('classpath://getClientesPorIDtest1\set-event_payload.dwl')]" encoding="UTF-8" />
+				<munit:attributes value="#[readUrl('classpath://getClientesPorIDtest1\set-event_attributes.dwl')]" />
+				<munit:variables >
+					<munit:variable key="outboundHeaders" value="#[readUrl('classpath://getClientesPorIDtest1\set-event_variable_.dwl')]" />
+				</munit:variables>
+			</munit:set-event>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to getClientesPorID" doc:id="0daad7b5-6448-4149-a546-4655326aca5f" name="getClientesPorID"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert payload" doc:id="1871eb31-4e9d-4bb7-970f-c9fc2b797a2b" message="The payload does not match">
+				<munit-tools:that ><![CDATA[#[%dw 2.0
+import getClientesPorIDtest1::assert_expression_payload
+---
+assert_expression_payload::main({payload: payload, attributes: attributes, vars: vars})]]]></munit-tools:that>
+			</munit-tools:assert>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="getClientesPorID-test2" doc:id="a4d769ec-511f-4b66-be7e-54904a514ec8" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock Select" doc:id="f05334b7-3c70-4ebf-b3f7-48f842b0885d" processor="db:select">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="25f1e6b1-aef2-46da-8684-0fba4ff4914e" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/java --- readUrl('classpath://getClientesPorIDtest2\mock_payload.dwl')]" mediaType="application/java" encoding="UTF-8" />
+					<munit-tools:variables >
+						<munit-tools:variable key="outboundHeaders" value="#[readUrl('classpath://getClientesPorIDtest2\mock_variable_.dwl')]" />
+					</munit-tools:variables>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit:set-event doc:name="Set Input" doc:id="f1dccbed-0b50-420d-ac9d-e1f103d77664" >
+				<munit:payload value="#[readUrl('classpath://getClientesPorIDtest2\set-event_payload.dwl')]" encoding="UTF-8" />
+				<munit:attributes value="#[readUrl('classpath://getClientesPorIDtest2\set-event_attributes.dwl')]" />
+				<munit:variables >
+					<munit:variable key="outboundHeaders" value="#[readUrl('classpath://getClientesPorIDtest2\set-event_variable_.dwl')]" />
+				</munit:variables>
+			</munit:set-event>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to getClientesPorID" doc:id="119bec22-6514-4475-8723-2d47781e345a" name="getClientesPorID"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert payload" doc:id="c9fc61a8-ab84-45e0-a3e6-e6baa9e5c0a7" message="The payload does not match">
+				<munit-tools:that ><![CDATA[#[%dw 2.0
+import getClientesPorIDtest2::assert_expression_payload
+---
+assert_expression_payload::main({payload: payload, attributes: attributes, vars: vars})]]]></munit-tools:that>
+			</munit-tools:assert>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="getContasPorID-test" doc:id="e5889191-288d-47c2-bc4c-212440e982b7" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock Select" doc:id="b26d8c11-0648-469c-93e5-b3eba6e5af5b" processor="db:select">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="f899e68c-ba9a-40a7-a987-8e43fcdb1b99" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/java --- readUrl('classpath://getContasPorIDtest\mock_payload.dwl')]" mediaType="application/java" encoding="UTF-8" />
+					<munit-tools:variables >
+						<munit-tools:variable key="outboundHeaders" value="#[readUrl('classpath://getContasPorIDtest\mock_variable_.dwl')]" />
+					</munit-tools:variables>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit:set-event doc:name="Set Input" doc:id="89a71fb5-c29e-41d8-9ca4-a9530c20b572" >
+				<munit:payload value="#[readUrl('classpath://getContasPorIDtest\set-event_payload.dwl')]" encoding="UTF-8" />
+				<munit:attributes value="#[readUrl('classpath://getContasPorIDtest\set-event_attributes.dwl')]" />
+				<munit:variables >
+					<munit:variable key="outboundHeaders" value="#[readUrl('classpath://getContasPorIDtest\set-event_variable_.dwl')]" />
+				</munit:variables>
+			</munit:set-event>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to getContasPorID" doc:id="be6cbd44-1955-47a8-9f36-9d661f2dd3e7" name="getContasPorID"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert payload" doc:id="3063d25e-1dc7-4cbb-85bc-205439a49063" message="The payload does not match">
+				<munit-tools:that ><![CDATA[#[%dw 2.0
+import getContasPorIDtest::assert_expression_payload
+---
+assert_expression_payload::main({payload: payload, attributes: attributes, vars: vars})]]]></munit-tools:that>
+			</munit-tools:assert>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="getClientes1-test1" doc:id="aa8cebaa-b43d-401a-950e-afb3e942cf1c" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock Request" doc:id="ede355de-6b4a-43e5-9c97-f8dd6a9a95ea" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="127833e8-8f8b-410e-9198-8a427dab53de" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/json --- readUrl('classpath://getClientes1test1\mock_payload.dwl')]" mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:attributes value="#[readUrl('classpath://getClientes1test1\mock_attributes.dwl')]" />
+					<munit-tools:variables >
+						<munit-tools:variable key="outboundHeaders" value="#[readUrl('classpath://getClientes1test1\mock_variable_.dwl')]" />
+					</munit-tools:variables>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit:set-event doc:name="Set Input" doc:id="320ebb14-38ad-4737-8211-adb397e5b517" >
+				<munit:payload value="#[readUrl('classpath://getClientes1test1\set-event_payload.dwl')]" encoding="UTF-8" />
+				<munit:attributes value="#[readUrl('classpath://getClientes1test1\set-event_attributes.dwl')]" />
+				<munit:variables >
+					<munit:variable key="outboundHeaders" value="#[readUrl('classpath://getClientes1test1\set-event_variable_.dwl')]" />
+				</munit:variables>
+			</munit:set-event>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to getClientes1" doc:id="9e0002bb-e0b4-4270-991d-7d31274a0bb4" name="getClientes1"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert payload" doc:id="975033fb-1549-4e95-bce0-22d53e051296" message="The payload does not match">
+				<munit-tools:that ><![CDATA[#[%dw 2.0
+import getClientes1test1::assert_expression_payload
+---
+assert_expression_payload::main({payload: payload, attributes: attributes, vars: vars})]]]></munit-tools:that>
+			</munit-tools:assert>
+		</munit:validation>
+	</munit:test>
+
+
+</mule>
