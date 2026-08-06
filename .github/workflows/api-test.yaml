@@ -1,0 +1,47 @@
+name: Executar Testes de API (Newman)
+
+# Define quando o pipeline vai rodar (ao fazer Push ou Pull Request na branch main)
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  testes-postman:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Baixa o código do seu repositório para o servidor de CI
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      # 2. Configura o Node.js no servidor de CI
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      # 3. Instala o Newman e o gerador de relatórios HTML
+      - name: Instalar Newman e Reporter
+        run: |
+          npm install -g newman
+          npm install -g newman-reporter-htmlextra
+
+      # 4. Executa a coleção de testes do Postman
+      - name: Rodar Testes da API com Newman
+        run: |
+          newman run "tests/API_ON_STATING.postman_collection.json" \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export newman/report.html
+
+      # 5. Salva o relatório HTML gerado como um artefato para download
+      - name: Salvar Relatório de Testes (HTML)
+        if: always() # Roda mesmo se algum teste falhar
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes-api
+          path: newman/report.html
+
+
+          
