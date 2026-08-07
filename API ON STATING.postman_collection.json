@@ -14,9 +14,11 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test(\"Status 200 OK\", function () {\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
               "    pm.response.to.have.status(200);\r",
               "});\r",
+              "\r",
               "\r",
               "pm.test(\"Retorna uma lista de dados (Array)\", function () {\r",
               "    const responseData = pm.response.json();\r",
@@ -154,7 +156,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/accounts/1",
+          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/accounts/6",
           "protocol": "https",
           "host": [
             "sistema-4mk0x",
@@ -166,7 +168,7 @@
           "path": [
             "api",
             "accounts",
-            "1"
+            "6"
           ]
         }
       },
@@ -198,6 +200,21 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "123",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
         "method": "PATCH",
         "header": [],
         "body": {
@@ -246,10 +263,25 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "123",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/users/55",
+          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/users/8",
           "protocol": "https",
           "host": [
             "sistema-4mk0x",
@@ -261,7 +293,7 @@
           "path": [
             "api",
             "users",
-            "55"
+            "8"
           ]
         }
       },
@@ -285,10 +317,25 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "123",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/accounts/55",
+          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/accounts/7",
           "protocol": "https",
           "host": [
             "sistema-4mk0x",
@@ -300,7 +347,7 @@
           "path": [
             "api",
             "accounts",
-            "55"
+            "7"
           ]
         }
       },
@@ -346,11 +393,26 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "123",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"nome\": \"Romaria Andre\",\r\n  \"documento\": \"AO258123369\",\r\n  \"email\": \"romaria@gmail.com\",\r\n  \"telefone\": 4789657123\r\n}",
+          "raw": "{\r\n  \"nome\": \"Micaela Reis\",\r\n  \"documento\": \"BI7543669\",\r\n  \"email\": \"micaelareis@gmail.com\",\r\n  \"telefone\": 934567123\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -400,11 +462,26 @@
         }
       ],
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "123",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \r\n  \"numero_conta\": \"100020-51222\",\r\n  \"tipo_conta\": \"SIMPLIFICADA\",\r\n  \"saldo\": 5000,\r\n  \"limite_saque\": 100000,\r\n  \"cliente_id\": 13\r\n  \r\n}",
+          "raw": "{\r\n  \r\n  \"numero_conta\": \"100020-51222\",\r\n  \"tipo_conta\": \"SIMPLIFICADA\",\r\n  \"saldo\": 5000,\r\n  \"limite_saque\": 100000,\r\n  \"cliente_id\": 11\r\n  \r\n}",
           "options": {
             "raw": {
               "language": "json"
