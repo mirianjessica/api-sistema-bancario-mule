@@ -29,7 +29,12 @@ jobs:
           newman run "API ON STATING.postman_collection.json" \
             -r cli,htmlextra \
             --reporter-htmlextra-export newman/report.html
-
+            
+      - name: Rodar a coleção do Postman via Newman
+        run: |
+          newman run "API ON STATING.postman_collection.json" \
+            -e "Onstaging.postman_environment.json" \
+            --delay-request 3000
       - name: Salvar Relatório de Testes (HTML)
         if: always()
         uses: actions/upload-artifact@v4
