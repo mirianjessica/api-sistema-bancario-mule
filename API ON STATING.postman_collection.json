@@ -188,8 +188,8 @@
               "if (pm.response.code === 200) {\r",
               "    pm.test(\"Email e telefone foram alterados com sucesso\", function () {\r",
               "        const data = pm.response.json();\r",
-              "        pm.expect(data.email).to.eql(\"anacletoogo@gmail.com\");\r",
-              "        pm.expect(data.telefone).to.eql(741258922);\r",
+              "        pm.expect(data.email).to.eql(\"diogo@gmail.com\");\r",
+              "        pm.expect(data.telefone).to.eql(741258911);\r",
               "    });\r",
               "}"
             ],
@@ -219,7 +219,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"email\": \"anacletoogo@gmail.com\" ,\r\n    \"telefone\": 741258922\r\n    \r\n    }",
+          "raw": "{\r\n    \"email\": \"diogo@gmail.com\" ,\r\n    \"telefone\": 741258911\r\n    \r\n    }",
           "options": {
             "raw": {
               "language": "json"
@@ -283,7 +283,7 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/users/3",
+          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/users/4",
           "protocol": "https",
           "host": [
             "sistema-4mk0x",
@@ -295,7 +295,7 @@
           "path": [
             "api",
             "users",
-            "3"
+            "4"
           ]
         }
       },
@@ -337,7 +337,7 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/accounts/6",
+          "raw": "https://sistema-4mk0x.5sc6y6-3.usa-e2.cloudhub.io/api/accounts/2",
           "protocol": "https",
           "host": [
             "sistema-4mk0x",
@@ -349,7 +349,7 @@
           "path": [
             "api",
             "accounts",
-            "6"
+            "2"
           ]
         }
       },
@@ -368,8 +368,8 @@
               "\r",
               "pm.test(\"Validar se o cliente foi criado com os dados corretos\", function () {\r",
               "    const responseData = pm.response.json();\r",
-              "    pm.expect(responseData.nome).to.eql(\"Mirian Nhanga\");\r",
-              "    pm.expect(responseData.email).to.eql(\"mirian@gmail.com\");\r",
+              "    pm.expect(responseData.nome).to.eql(\"Adelaide Filipe\");\r",
+              "    pm.expect(responseData.email).to.eql(\"filipe@gmail.com\");\r",
               "    pm.expect(responseData).to.have.property(\"id\"); // Valida se o banco gerou o ID\r",
               "});"
             ],
@@ -384,7 +384,7 @@
             "exec": [
               "// Pre-request Script do CREATECLIENTES\r",
               "const timestamp = Date.now();\r",
-              "pm.variables.set(\"email_dinamico\", `mirian_${timestamp}@gmail.com`);\r",
+              "pm.variables.set(\"email_dinamico\", `filipe_${timestamp}@gmail.com`);\r",
               "\r",
               ""
             ],
@@ -414,7 +414,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"nome\": \"Mirian Nhanga\",\r\n  \"documento\": \"BI7523123\",\r\n  \"email\": \"mirian@gmail.com\",\r\n  \"telefone\": 922111\r\n}",
+          "raw": "{\r\n  \"nome\": \"Adelaide Filipe\",\r\n  \"documento\": \"BI752222\",\r\n  \"email\": \"filipe@gmail.com\",\r\n  \"telefone\": 9224444\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -452,7 +452,7 @@
               "\r",
               "pm.test(\"Validar dados da conta cadastrada\", function () {\r",
               "    const data = pm.response.json();\r",
-              "    pm.expect(data.numero_conta).to.eql(\"100020-2222\");\r",
+              "    pm.expect(data.numero_conta).to.eql(\"10002-1111\");\r",
               "    pm.expect(data.tipo_conta).to.eql(\"SIMPLIFICADA\");\r",
               "    pm.expect(data.saldo).to.be.a('number');\r",
               "});"
@@ -483,7 +483,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \r\n  \"numero_conta\": \"100020-2222\",\r\n  \"tipo_conta\": \"SIMPLIFICADA\",\r\n  \"saldo\": 5000,\r\n  \"limite_saque\": 100000,\r\n  \"cliente_id\": 1\r\n  \r\n}",
+          "raw": "{\r\n  \r\n  \"numero_conta\": \"10002-1111\",\r\n  \"tipo_conta\": \"SIMPLIFICADA\",\r\n  \"saldo\": 5000,\r\n  \"limite_saque\": 100000,\r\n  \"cliente_id\": 1\r\n  \r\n}",
           "options": {
             "raw": {
               "language": "json"
