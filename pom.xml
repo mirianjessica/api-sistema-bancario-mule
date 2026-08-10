@@ -96,13 +96,6 @@
 			<version>42.7.10</version>
 		</dependency>
 		<dependency>
-			<groupId>b08bff16-1df4-422b-9dce-21ece6ede5d4</groupId>
-			<artifactId>sistema_bancario</artifactId>
-			<version>7.0.0</version>
-			<classifier>raml</classifier>
-			<type>zip</type>
-		</dependency>
-		<dependency>
 			<groupId>com.mulesoft.munit</groupId>
 			<artifactId>munit-runner</artifactId>
 			<version>3.7.0</version>
@@ -121,6 +114,13 @@
 			<artifactId>assertions</artifactId>
 			<version>1.2.1</version>
 			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>b08bff16-1df4-422b-9dce-21ece6ede5d4</groupId>
+			<artifactId>sistema_bancario</artifactId>
+			<version>8.0.0</version>
+			<classifier>raml</classifier>
+			<type>zip</type>
 		</dependency>
 	</dependencies>
 
