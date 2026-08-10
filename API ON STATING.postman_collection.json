@@ -82,7 +82,7 @@
               "    const data = pm.response.json();\r",
               "    pm.expect(data).to.be.an('object');\r",
               "    // Garante que o ID existe no retorno\r",
-              "    pm.expect(data).to.have.property('id');\r",
+              "    pm.expect(data).to.have.property('cliente_id');\r",
               "});"
             ],
             "type": "text/javascript",
@@ -143,7 +143,7 @@
               "    const data = pm.response.json();\r",
               "    pm.expect(data).to.be.an('object');\r",
               "    // Garante que o ID existe no retorno\r",
-              "    pm.expect(data).to.have.property('id');\r",
+              "    pm.expect(data).to.have.property('account_id');\r",
               "});"
             ],
             "type": "text/javascript",
@@ -370,7 +370,7 @@
               "    const responseData = pm.response.json();\r",
               "    pm.expect(responseData.nome).to.eql(\"Diogo Cão\");\r",
               "    pm.expect(responseData.email).to.eql(\"diogocao@gmail.com\");\r",
-              "    pm.expect(responseData).to.have.property(\"id\"); // Valida se o banco gerou o ID\r",
+              "    pm.expect(responseData).to.have.property(\"cliente_id\"); // Valida se o banco gerou o ID\r",
               "});"
             ],
             "type": "text/javascript",
